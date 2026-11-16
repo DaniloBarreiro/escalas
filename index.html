@@ -363,9 +363,49 @@
 </div>
 
 <script>
+/* ============================================================
+   CONFIGURAÇÃO
+   ============================================================ */
+
+// Ciclo de 28 dias (1 = trabalha, 0 = folga).
+// ATENÇÃO: o CYCLE_EPOCH é a referência matemática do ciclo.
+// Se algum dia o padrão do ciclo mudar, é AQUI que se ajusta.
+// Os "offset" de cada escala são calibrados contra este EPOCH.
 const CYCLE = [1,1,1,1,1,0, 1,1,1,1,1,0, 1,1,1,1,0,0, 1,1,1,0,0, 1,1,1,0,0];
-const EPOCH = new Date(2026,0,1);
-const START_LIMIT = new Date(2026,7,9);
+const CYCLE_LEN = CYCLE.length;            // 28
+const CYCLE_EPOCH = new Date(2026, 0, 1);  // 01/01/2026 — referência do ciclo
+
+const DOW = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const STORAGE_KEY = 'calendario_escalas_pref';
+
+// Cada escala tem seu próprio `validFrom` — substitui o antigo START_LIMIT global.
+const SCHEDULES = [
+  {code:'A1 - 150/2656', short:'A1', offset:9,  turma:'A', validFrom:'2026-08-09'},
+  {code:'A2 - 150/2657', short:'A2', offset:2,  turma:'A', validFrom:'2026-08-09'},
+  {code:'A3 - 150/2658', short:'A3', offset:23, turma:'A', validFrom:'2026-08-09'},
+  {code:'A4 - 150/2659', short:'A4', offset:16, turma:'A', validFrom:'2026-08-09'},
+  {code:'B1 - 150/2660', short:'B1', offset:9,  turma:'B', validFrom:'2026-08-09'},
+  {code:'B2 - 150/2661', short:'B2', offset:2,  turma:'B', validFrom:'2026-08-09'},
+  {code:'B3 - 150/2662', short:'B3', offset:23, turma:'B', validFrom:'2026-08-09'},
+  {code:'B4 - 150/2663', short:'B4', offset:16, turma:'B', validFrom:'2026-08-09'},
+  {code:'C1 - 150/2664', short:'C1', offset:9,  turma:'C', validFrom:'2026-08-09'},
+  {code:'C2 - 150/2665', short:'C2', offset:2,  turma:'C', validFrom:'2026-08-09'},
+  {code:'C3 - 150/2666', short:'C3', offset:23, turma:'C', validFrom:'2026-08-09'},
+  {code:'C4 - 150/2667', short:'C4', offset:16, turma:'C', validFrom:'2026-08-09'},
+  {code:'D1 - 150/2412', short:'D1', offset:23, turma:'D', validFrom:'2026-08-09'},
+  {code:'D2 - 150/2413', short:'D2', offset:16, turma:'D', validFrom:'2026-08-09'},
+  {code:'D3 - 150/2414', short:'D3', offset:9,  turma:'D', validFrom:'2026-08-09'},
+  {code:'D4 - 150/2415', short:'D4', offset:2,  turma:'D', validFrom:'2026-08-09'}
+];
+
+// MIN_MONTH derivado da escala mais antiga; MAX_MONTH generoso (ajuste se precisar).
+const MIN_MONTH = (() => {
+  const dates = SCHEDULES.map(s => new Date(s.validFrom + 'T00:00:00'));
+  const min = new Date(Math.min(...dates));
+  return new Date(min.getFullYear(), min.getMonth(), 1);
+})();
+const MAX_MONTH = new Date(2035, 11, 1);
 
 function shiftLabel(turma){
   if(turma==='D') return '10:00–19:48';
@@ -374,92 +414,128 @@ function shiftLabel(turma){
   return starts[turma] + '–' + endMap[turma];
 }
 
-const SCHEDULES = [
-  {code:'A1 - 150/2656', short:'A1', offset:9,  turma:'A'},
-  {code:'A2 - 150/2657', short:'A2', offset:2,  turma:'A'},
-  {code:'A3 - 150/2658', short:'A3', offset:23, turma:'A'},
-  {code:'A4 - 150/2659', short:'A4', offset:16, turma:'A'},
-  {code:'B1 - 150/2660', short:'B1', offset:9,  turma:'B'},
-  {code:'B2 - 150/2661', short:'B2', offset:2,  turma:'B'},
-  {code:'B3 - 150/2662', short:'B3', offset:23, turma:'B'},
-  {code:'B4 - 150/2663', short:'B4', offset:16, turma:'B'},
-  {code:'C1 - 150/2664', short:'C1', offset:9,  turma:'C'},
-  {code:'C2 - 150/2665', short:'C2', offset:2,  turma:'C'},
-  {code:'C3 - 150/2666', short:'C3', offset:23, turma:'C'},
-  {code:'C4 - 150/2667', short:'C4', offset:16, turma:'C'},
-  {code:'D1 - 150/2412', short:'D1', offset:23, turma:'D'},
-  {code:'D2 - 150/2413', short:'D2', offset:16, turma:'D'},
-  {code:'D3 - 150/2414', short:'D3', offset:9,  turma:'D'},
-  {code:'D4 - 150/2415', short:'D4', offset:2,  turma:'D'}
-];
+/* ============================================================
+   FERIADOS DINÂMICOS (Páscoa + fixos + municipais + estaduais)
+   ============================================================ */
 
-const HOLIDAYS = {
-  // --- 2026 ---
-  '2026-01-01':{name:'Confraternização Universal', type:'Nacional'},
-  '2026-02-16':{name:'Carnaval (segunda-feira, ponto facultativo)', type:'Facultativo'},
-  '2026-02-17':{name:'Carnaval (terça-feira, ponto facultativo)', type:'Facultativo'}, // CORRIGIDO: era 'Nacional'
-  '2026-02-18':{name:'Quarta-feira de Cinzas (facultativo até 14h)', type:'Facultativo'},
-  '2026-04-03':{name:'Sexta-feira Santa', type:'Nacional'},
-  '2026-04-20':{name:'Aniversário de Caraguatatuba (169 anos)', type:'Municipal'},
-  '2026-04-21':{name:'Tiradentes', type:'Nacional'},
-  '2026-05-01':{name:'Dia do Trabalho', type:'Nacional'},
-  '2026-06-04':{name:'Corpus Christi (facultativo)', type:'Facultativo'},
-  '2026-06-13':{name:'Santo Antônio de Pádua (padroeiro)', type:'Municipal'},
-  '2026-07-09':{name:'Revolução Constitucionalista de 1932', type:'Estadual'},
-  '2026-09-07':{name:'Independência do Brasil', type:'Nacional'},
-  '2026-10-12':{name:'Nossa Senhora Aparecida', type:'Nacional'},
-  '2026-11-02':{name:'Finados', type:'Nacional'},
-  '2026-11-15':{name:'Proclamação da República', type:'Nacional'},
-  '2026-11-20':{name:'Dia da Consciência Negra', type:'Nacional'}, // CORRIGIDO: era 'multi'
-  // '2026-12-09' REMOVIDO: não é feriado municipal em Caraguatatuba.
-  '2026-12-25':{name:'Natal', type:'Nacional'},
+function pad2(n){ return String(n).padStart(2,'0'); }
 
-  // --- 2027 ---
-  '2027-01-01':{name:'Confraternização Universal', type:'Nacional'},
-  '2027-02-08':{name:'Carnaval (segunda-feira, ponto facultativo)', type:'Facultativo'},
-  '2027-02-09':{name:'Carnaval (terça-feira, ponto facultativo)', type:'Facultativo'}, // CORRIGIDO: era 'Nacional'
-  '2027-02-10':{name:'Quarta-feira de Cinzas (facultativo até 14h)', type:'Facultativo'},
-  '2027-03-26':{name:'Sexta-feira Santa', type:'Nacional'},
-  '2027-04-20':{name:'Aniversário de Caraguatatuba (170 anos)', type:'Municipal'},
-  '2027-04-21':{name:'Tiradentes', type:'Nacional'},
-  '2027-05-01':{name:'Dia do Trabalho', type:'Nacional'},
-  '2027-06-04':{name:'Corpus Christi (facultativo)', type:'Facultativo'},
-  '2027-06-13':{name:'Santo Antônio de Pádua (padroeiro)', type:'Municipal'},
-  '2027-07-09':{name:'Revolução Constitucionalista de 1932', type:'Estadual'},
-  '2027-09-07':{name:'Independência do Brasil', type:'Nacional'},
-  '2027-10-12':{name:'Nossa Senhora Aparecida', type:'Nacional'},
-  '2027-11-02':{name:'Finados', type:'Nacional'},
-  '2027-11-15':{name:'Proclamação da República', type:'Nacional'},
-  '2027-11-20':{name:'Dia da Consciência Negra', type:'Nacional'}, // CORRIGIDO: era 'multi'
-  // '2027-12-09' REMOVIDO: não é feriado municipal em Caraguatatuba.
-  '2027-12-25':{name:'Natal', type:'Nacional'}
-};
-
-const DOW = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
-const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const MIN_MONTH = new Date(2026,7,1);
-const MAX_MONTH = new Date(2027,11,1);
-const STORAGE_KEY = 'calendario_escalas_pref';
-
-function clampMonth(d){
-  if(d < MIN_MONTH) return new Date(MIN_MONTH);
-  if(d > MAX_MONTH) return new Date(MAX_MONTH);
-  return d;
+function toKey(d){
+  return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate());
 }
 
-// --- Determine initial state: URL params > localStorage > defaults ---
+function addDays(d, n){
+  const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  r.setDate(r.getDate() + n);
+  return r;
+}
+
+// Algoritmo de Meeus/Jones/Butcher — retorna o Domingo de Páscoa.
+function computeEaster(year){
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19*a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2*e + 2*i - h - k) % 7;
+  const m = Math.floor((a + 11*h + 22*l) / 451);
+  const month = Math.floor((h + l - 7*m + 114) / 31);
+  const day = ((h + l - 7*m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+
+const _holidayCache = new Map();
+
+function getHolidaysForYear(year){
+  if(_holidayCache.has(year)) return _holidayCache.get(year);
+
+  const easter = computeEaster(year);
+  const map = {};
+  const set = (d, name, type) => { map[toKey(d)] = {name, type}; };
+
+  // --- Nacionais fixos ---
+  set(new Date(year, 0, 1),   'Confraternização Universal', 'Nacional');
+  set(new Date(year, 3, 21),  'Tiradentes', 'Nacional');
+  set(new Date(year, 4, 1),   'Dia do Trabalho', 'Nacional');
+  set(new Date(year, 8, 7),   'Independência do Brasil', 'Nacional');
+  set(new Date(year, 9, 12),  'Nossa Senhora Aparecida', 'Nacional');
+  set(new Date(year, 10, 2),  'Finados', 'Nacional');
+  set(new Date(year, 10, 15), 'Proclamação da República', 'Nacional');
+  set(new Date(year, 10, 20), 'Dia da Consciência Negra', 'Nacional'); // Nacional desde 2024
+  set(new Date(year, 11, 25), 'Natal', 'Nacional');
+
+  // --- Estadual SP ---
+  set(new Date(year, 6, 9), 'Revolução Constitucionalista de 1932', 'Estadual');
+
+  // --- Municipais (Caraguatatuba/SP) ---
+  const anos = year - 1857;
+  set(new Date(year, 3, 20), `Aniversário de Caraguatatuba (${anos} ${anos === 1 ? 'ano' : 'anos'})`, 'Municipal');
+  set(new Date(year, 5, 13), 'Santo Antônio de Pádua (padroeiro)', 'Municipal');
+
+  // --- Móveis (baseados na Páscoa) ---
+  set(addDays(easter, -48), 'Carnaval (segunda-feira)', 'Facultativo');
+  set(addDays(easter, -47), 'Carnaval (terça-feira)', 'Facultativo');
+  set(addDays(easter, -46), 'Quarta-feira de Cinzas (facultativo até 14h)', 'Facultativo');
+  set(addDays(easter, -2),  'Sexta-feira Santa', 'Nacional');
+  set(addDays(easter, 60),  'Corpus Christi', 'Facultativo');
+
+  _holidayCache.set(year, map);
+  return map;
+}
+
+function getHolidayInfo(dateKey){
+  const y = parseInt(dateKey.slice(0,4), 10);
+  return getHolidaysForYear(y)[dateKey] || null;
+}
+
+/* ============================================================
+   CÁLCULO DE ESCALA
+   ============================================================ */
+
+function isWork(date, offset){
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const days = Math.round((d - CYCLE_EPOCH) / 86400000);
+  let idx = (days + offset) % CYCLE_LEN;
+  if(idx < 0) idx += CYCLE_LEN;
+  return CYCLE[idx] === 1;
+}
+
+function isActiveForSchedule(date, sched){
+  const validFrom = new Date(sched.validFrom + 'T00:00:00');
+  return date >= validFrom;
+}
+
+function isSameDay(a,b){
+  return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+}
+
+/* ============================================================
+   ESTADO INICIAL (URL > localStorage > padrão)
+   ============================================================ */
+
 const params = new URLSearchParams(window.location.search);
 let storedPref = {};
 try{ storedPref = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }catch(e){ storedPref = {}; }
 
 const urlEscala = params.get('escala');
-const urlMes = params.get('mes'); // formato YYYY-MM
+const urlMes = params.get('mes'); // YYYY-MM
 
 let initialIndex = 0;
 const wantedShort = urlEscala || storedPref.escala;
 if(wantedShort){
   const foundIdx = SCHEDULES.findIndex(s => s.short.toUpperCase() === String(wantedShort).toUpperCase());
   if(foundIdx >= 0) initialIndex = foundIdx;
+}
+
+function clampMonth(d){
+  if(d < MIN_MONTH) return new Date(MIN_MONTH);
+  if(d > MAX_MONTH) return new Date(MAX_MONTH);
+  return d;
 }
 
 let initialMonth = clampMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
@@ -476,10 +552,27 @@ function isRealUrlContext(){
   return window.location.protocol === 'http:' || window.location.protocol === 'https:' || window.location.protocol === 'file:';
 }
 
+const select = document.getElementById('scheduleSelect');
+{
+  const groups = {};
+  SCHEDULES.forEach((s,i)=>{
+    if(!groups[s.turma]){
+      groups[s.turma] = document.createElement('optgroup');
+      groups[s.turma].label = 'Turno ' + shiftLabel(s.turma);
+      select.appendChild(groups[s.turma]);
+    }
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = s.code;
+    groups[s.turma].appendChild(opt);
+  });
+  select.value = initialIndex;
+}
+
 function savePreference(){
   const sched = SCHEDULES[select.value];
   const y = current.getFullYear();
-  const m = String(current.getMonth()+1).padStart(2,'0');
+  const m = pad2(current.getMonth()+1);
   const pref = {escala:sched.short, mes:`${y}-${m}`};
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(pref)); }catch(e){}
   if(isRealUrlContext()){
@@ -489,49 +582,24 @@ function savePreference(){
       newParams.set('mes', pref.mes);
       const newUrl = window.location.pathname + '?' + newParams.toString();
       window.history.replaceState({}, '', newUrl);
-    }catch(e){ /* ambiente restrito (ex.: pré-visualização em iframe) — ignora silenciosamente */ }
+    }catch(e){ /* ambiente restrito — ignora */ }
   }
 }
-
-const select = document.getElementById('scheduleSelect');
-const groups = {};
-SCHEDULES.forEach((s,i)=>{
-  if(!groups[s.turma]){
-    groups[s.turma] = document.createElement('optgroup');
-    groups[s.turma].label = 'Turno ' + shiftLabel(s.turma);
-    select.appendChild(groups[s.turma]);
-  }
-  const opt = document.createElement('option');
-  opt.value = i;
-  opt.textContent = s.code;
-  groups[s.turma].appendChild(opt);
-});
-select.value = initialIndex;
 savePreference();
 
-function toKey(d){
-  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-
-function isWork(date, offset){
-  const days = Math.floor((new Date(date.getFullYear(),date.getMonth(),date.getDate()) - EPOCH) / 86400000);
-  let idx = (days + offset) % 28;
-  if(idx < 0) idx += 28;
-  return CYCLE[idx] === 1;
-}
-
-function isSameDay(a,b){
-  return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
-}
+/* ============================================================
+   RENDER
+   ============================================================ */
 
 function render(){
   const sched = SCHEDULES[select.value];
-  const offset = sched.offset;
-  const label = shiftLabel(sched.turma);
   const y = current.getFullYear();
   const m = current.getMonth();
+
   document.getElementById('monthLabel').textContent = MONTHS[m] + ' ' + y;
-  document.getElementById('shiftTime').innerHTML = '<small>Horário</small>' + label.replace('–',' - ');
+  document.getElementById('shiftTime').innerHTML =
+    '<small>Horário</small>' + shiftLabel(sched.turma).replace('–',' - ');
+
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const atMin = (y===MIN_MONTH.getFullYear() && m===MIN_MONTH.getMonth());
@@ -568,22 +636,29 @@ function render(){
 
   for(let d=1; d<=daysInMonth; d++){
     const date = new Date(y,m,d);
-    const active = date >= START_LIMIT;
-    const work = active ? isWork(date, offset) : false;
+    const active = isActiveForSchedule(date, sched);
+    const work = active ? isWork(date, sched.offset) : false;
     if(active){ if(work) workCount++; else folgaCount++; }
 
     const key = toKey(date);
-    const holiday = active ? HOLIDAYS[key] : null;
+    const holiday = active ? getHolidayInfo(key) : null;
     if(holiday) monthHolidays.push({day:d, key, ...holiday});
 
     const el = document.createElement('div');
-    el.className = 'day ' + (!active ? 'inactive' : (work?'work':'folga')) + (holiday?' holiday':'') + (holiday && holiday.type==='Facultativo' ? ' facultativo' : '') + (isSameDay(date,today)?' today':'');
+    el.className = 'day '
+      + (!active ? 'inactive' : (work?'work':'folga'))
+      + (holiday?' holiday':'')
+      + (holiday && holiday.type==='Facultativo' ? ' facultativo' : '')
+      + (isSameDay(date,today)?' today':'');
+
     const num = document.createElement('span');
     num.className='num';
     num.textContent = d;
+
     const status = document.createElement('span');
     status.className='status';
     status.textContent = !active ? 'Sem escala' : (work ? 'Trabalha' : 'Folga');
+
     el.appendChild(num);
     el.appendChild(status);
     grid.appendChild(el);
@@ -606,7 +681,7 @@ function render(){
       row.className='holiday-row';
       const dt = document.createElement('div');
       dt.className='holiday-date';
-      dt.textContent = String(h.day).padStart(2,'0')+'/'+String(m+1).padStart(2,'0');
+      dt.textContent = pad2(h.day)+'/'+pad2(m+1);
       const nm = document.createElement('div');
       nm.className='holiday-name';
       nm.textContent = h.name;
@@ -621,6 +696,10 @@ function render(){
   }
 }
 
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+
 document.getElementById('prevBtn').addEventListener('click', ()=>{
   const target = new Date(current.getFullYear(), current.getMonth()-1, 1);
   if(target < MIN_MONTH) return;
@@ -628,6 +707,7 @@ document.getElementById('prevBtn').addEventListener('click', ()=>{
   savePreference();
   render();
 });
+
 document.getElementById('nextBtn').addEventListener('click', ()=>{
   const target = new Date(current.getFullYear(), current.getMonth()+1, 1);
   if(target > MAX_MONTH) return;
@@ -635,14 +715,20 @@ document.getElementById('nextBtn').addEventListener('click', ()=>{
   savePreference();
   render();
 });
+
 document.getElementById('todayBtn').addEventListener('click', ()=>{
   let target = new Date(today.getFullYear(), today.getMonth(), 1);
-  if(target < MIN_MONTH) target = MIN_MONTH;
-  if(target > MAX_MONTH) target = MAX_MONTH;
+  if(target < MIN_MONTH) target = new Date(MIN_MONTH);
+  if(target > MAX_MONTH) target = new Date(MAX_MONTH);
   current = target;
   savePreference();
   render();
 });
+
+/* ============================================================
+   EXPORTAR IMAGEM
+   ============================================================ */
+
 function exportMonthImage(){
   const sched = SCHEDULES[select.value];
   const y = current.getFullYear();
@@ -652,7 +738,7 @@ function exportMonthImage(){
   const totalCells = firstDay + daysInMonth;
   const rows = Math.ceil(totalCells/7);
 
-  const scale = 2; // resolução mais nítida
+  const scale = 2;
   const W = 760, headerH = 96, dowH = 28, cellW = W/7, cellH = 78;
   const footerH = 60;
   const H = headerH + dowH + rows*cellH + footerH;
@@ -697,10 +783,10 @@ function exportMonthImage(){
   let col=firstDay, row=0;
   for(let d=1; d<=daysInMonth; d++){
     const date = new Date(y,m,d);
-    const active = date >= START_LIMIT;
+    const active = isActiveForSchedule(date, sched);
     const work = active ? isWork(date, sched.offset) : false;
     if(active){ if(work) workCount++; else folgaCount++; }
-    const holiday = active ? HOLIDAYS[toKey(date)] : null;
+    const holiday = active ? getHolidayInfo(toKey(date)) : null;
 
     const x = col*cellW, yy = headerH+dowH + row*cellH;
     const bg = !active ? COL.inactive : (work ? COL.work : COL.folga);
@@ -716,7 +802,6 @@ function exportMonthImage(){
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // ponto no canto: preenchido = feriado obrigatório, vazado = facultativo
       const dotX = x+cellW-12, dotY = yy+12;
       ctx.beginPath();
       ctx.arc(dotX, dotY, 4.5, 0, Math.PI*2);
@@ -779,29 +864,15 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.closePath();
 }
 
-function wrapText(ctx, text, x, y, maxWidth, lineHeight){
-  const words = text.split(' ');
-  let line = '';
-  let curY = y;
-  for(let i=0;i<words.length;i++){
-    const test = line + words[i] + ' ';
-    if(ctx.measureText(test).width > maxWidth && line !== ''){
-      ctx.fillText(line, x, curY);
-      line = words[i] + ' ';
-      curY += lineHeight;
-    } else {
-      line = test;
-    }
-  }
-  ctx.fillText(line, x, curY);
-}
-
 document.getElementById('downloadImgBtn').addEventListener('click', exportMonthImage);
+
+/* ============================================================
+   EVENTOS DIVERSOS
+   ============================================================ */
 
 select.addEventListener('change', ()=>{ savePreference(); render(); });
 
-// Atualiza o destaque de "hoje" automaticamente quando o dia virar,
-// mesmo que a aba fique aberta passando da meia-noite.
+// Atualiza "hoje" automaticamente se o dia virar com a aba aberta.
 setInterval(()=>{
   const now = new Date();
   if(!isSameDay(now, today)){
