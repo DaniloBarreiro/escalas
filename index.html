@@ -98,3 +98,2129 @@
 
     --shadow-card: 0 1px 0 rgba(255, 255, 255, .02) inset, 0 18px 40px -30px rgba(0, 0, 0, .8);
     --shadow-soft: 0 1px 0 rgba(255, 255, 255, .02) inset;
+  }
+
+  html { color-scheme: light; }
+  html[data-theme="dark"] { color-scheme: dark; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink);
+    background:
+      radial-gradient(1000px 620px at 10% -12%, var(--glow-1), transparent 62%),
+      radial-gradient(820px 520px at 102% -4%, var(--glow-2), transparent 58%),
+      var(--bg);
+    transition: background-color .3s ease, color .3s ease;
+  }
+
+  ::selection { background: var(--brand); color: #fff; }
+
+  svg { display: block; }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
+  .shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(12px, 3vw, 28px) 64px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ============================================================
+     TOPBAR
+     ============================================================ */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: clamp(16px, 3vw, 24px) 0 clamp(12px, 2vw, 18px);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 12.5px var(--font-ui);
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .16s ease, border-color .16s ease, transform .16s ease, color .16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.primary {
+    background: linear-gradient(150deg, var(--brand), var(--brand-2));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 12px 24px -14px var(--brand);
+  }
+
+  .btn.primary:hover { filter: brightness(1.04); }
+
+  html[data-theme="dark"] .btn.primary {
+    color: #04231f;
+    background: linear-gradient(150deg, #5eead4, #2dd4bf);
+    box-shadow: 0 12px 24px -16px rgba(45, 212, 191, .55);
+  }
+
+  .btn.ghost:hover { border-color: var(--line-strong); }
+
+  .btn.small {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    border-radius: 10px;
+  }
+
+  .btn.block { width: 100%; }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
+  .icon-btn:active { transform: scale(.96); }
+
+  /* ============================================================
+     LAYOUT / CARDS
+     ============================================================ */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 356px;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .layout > * { min-width: 0; }
+
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    padding: clamp(16px, 2.2vw, 26px);
+    min-width: 0;
+    animation: card-in .5s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .main-col > .card:nth-child(2) { animation-delay: .05s; }
+  .sidebar > .card:nth-child(1) { animation-delay: .08s; }
+  .sidebar > .card:nth-child(2) { animation-delay: .12s; }
+  .sidebar > .card:nth-child(3) { animation-delay: .16s; }
+  .sidebar > .card:nth-child(4) { animation-delay: .2s; }
+
+  .eyebrow {
+    margin: 0 0 6px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-head h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  /* ============================================================
+     SCALE CARD
+     ============================================================ */
+  .scale-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scale-card::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    bottom: -110px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-1), transparent 70%);
+    pointer-events: none;
+  }
+
+  .scale-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 28px;
+    flex-wrap: wrap;
+  }
+
+  .scale-title-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .scale-code {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4.6vw, 42px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-pill {
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shift-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .shift-chip svg { width: 14px; height: 14px; }
+
+  .scale-meta {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .selectors {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    align-items: flex-end;
+    flex: 0 0 auto;
+  }
+
+  .seg {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .seg-label {
+    min-width: 42px;
+    text-align: right;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .seg-track {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+
+  .seg-track button {
+    width: 38px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font: 800 13px var(--font-ui);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .seg-track button:hover { color: var(--ink); }
+
+  .seg-track button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* ============================================================
+     CALENDAR
+     ============================================================ */
+  .calendar-card:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  .cal-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .month-nav {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1 1 250px;
+    min-width: 0;
+  }
+
+  .nav-btn {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, opacity .16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-btn svg { width: 17px; height: 17px; }
+  .nav-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); }
+  .nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+
+  .month-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(25px, 3.5vw, 34px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .month-year {
+    margin-left: 2px;
+    font-size: .6em;
+    font-weight: 500;
+    letter-spacing: .01em;
+    color: var(--muted);
+  }
+
+  .month-sub {
+    margin: 4px 0 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    padding: 4px 0 14px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .swatch {
+    position: relative;
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+    border-radius: 4px;
+  }
+
+  .sw-work { background: linear-gradient(150deg, var(--work-bg), var(--work-bg-2)); }
+  .sw-folga { background: var(--folga-bg); border: 1px solid var(--line-strong); }
+  .sw-holiday {
+    background: var(--folga-bg);
+    box-shadow: inset 0 0 0 2px var(--holiday);
+    border: 1px solid var(--line);
+  }
+  .sw-holiday::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--holiday);
+    box-shadow: 0 0 0 1.5px var(--surface);
+  }
+  .sw-facultativo {
+    background: var(--folga-bg);
+    border: 2px dashed var(--facultativo);
+  }
+  .sw-today {
+    background: var(--surface);
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+  .sw-today::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+
+  .calendar {
+    touch-action: pan-y;
+  }
+
+  .dow-row,
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--cell-gap, 6px);
+  }
+
+  :root { --cell-gap: 6px; }
+  @media (max-width: 700px) { :root { --cell-gap: 5px; } }
+  @media (max-width: 430px) { :root { --cell-gap: 4px; } }
+
+  .dow-row { padding-bottom: 7px; }
+
+  .dow {
+    text-align: center;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .days { min-width: 0; }
+
+  .day {
+    position: relative;
+    min-width: 0;
+    min-height: clamp(54px, 7.2vw, 86px);
+    padding: 8px 8px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .day .num {
+    font-size: clamp(11px, 1.15vw, 14px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .day .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(8px, .85vw, 9.5px);
+    font-weight: 700;
+    letter-spacing: .01em;
+    line-height: 1.1;
+    white-space: nowrap;
+    opacity: .92;
+  }
+
+  .day .status::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .65;
+  }
+
+  .day.work {
+    background: linear-gradient(155deg, var(--work-bg), var(--work-bg-2));
+    color: var(--work-ink);
+    box-shadow: 0 8px 18px -14px rgba(15, 118, 110, .8);
+  }
+
+  .day.folga {
+    background: var(--folga-bg);
+    color: var(--folga-ink);
+    border-color: var(--line);
+  }
+
+  .day.inactive {
+    background: var(--surface-2);
+    color: var(--muted);
+    border-color: var(--line);
+  }
+
+  .day.empty {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .day.holiday { box-shadow: inset 0 0 0 2px var(--holiday); }
+  .day.facultativo { border: 2px dashed var(--facultativo); }
+
+  .day.holiday::after,
+  .day.facultativo::after {
+    content: "";
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--holiday);
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+
+  .day.facultativo::after {
+    background: var(--surface);
+    border: 1.5px solid var(--facultativo);
+    box-shadow: none;
+  }
+
+  .day.today {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .swipe-hint {
+    display: none;
+    margin: 11px 0 0;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  @media (pointer: coarse) { .swipe-hint { display: block; } }
+
+  /* ============================================================
+     SIDEBAR
+     ============================================================ */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px 8px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    text-align: center;
+    min-width: 0;
+  }
+
+  .stat-val {
+    display: block;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-val.work { color: var(--brand); }
+  .stat-val.hours { font-size: clamp(16px, 1.7vw, 21px); letter-spacing: -.03em; }
+
+  .stat-lbl {
+    display: block;
+    margin-top: 3px;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ratio { margin-top: 14px; }
+
+  .ratio-bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    overflow: hidden;
+  }
+
+  .ratio-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--brand), #44b5a5);
+    transition: width .4s cubic-bezier(.2, .7, .2, 1);
+  }
+
+  .ratio-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0 0;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .today-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--brand-soft);
+  }
+
+  .today-status.is-folga { background: var(--folga-bg); }
+  .today-status.is-inactive { background: var(--surface-2); }
+
+  .status-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--brand);
+  }
+
+  .status-icon svg { width: 17px; height: 17px; }
+  .today-status.is-folga .status-icon { color: var(--folga-ink); }
+  .today-status.is-inactive .status-icon { color: var(--muted); }
+
+  .today-kicker {
+    margin: 0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .today-title {
+    margin: 2px 0 0;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .next-list { display: flex; flex-direction: column; }
+
+  .next-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .next-item:first-child { border-top: 0; padding-top: 0; }
+
+  .next-icon {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .next-icon svg { width: 14px; height: 14px; }
+  .next-icon.work { background: var(--brand-soft); color: var(--brand); }
+  .next-icon.folga { background: var(--folga-bg); color: var(--folga-ink); }
+  .next-icon.holiday { background: var(--surface-2); color: var(--holiday); }
+
+  .next-body { min-width: 0; flex: 1; }
+
+  .next-lbl {
+    margin: 0;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .next-val {
+    margin: 1px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .next-extra {
+    flex: 0 0 auto;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .holiday-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    min-width: 0;
+  }
+
+  .holiday-row:first-child { border-top: 0; padding-top: 0; }
+
+  .holiday-date {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--holiday);
+  }
+
+  .holiday-row.is-facultativo .holiday-date { border-left-color: var(--facultativo); }
+
+  .holiday-date .hd {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .holiday-date .hw {
+    margin-top: 2px;
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+
+  .holiday-body { min-width: 0; flex: 1; }
+
+  .holiday-name {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .holiday-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .badge::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  .badge.Nacional::before { background: var(--holiday); }
+  .badge.Estadual::before { background: #3b82f6; }
+  .badge.Municipal::before { background: #8b5cf6; }
+  .badge.Facultativo::before { background: var(--facultativo); }
+
+  .empty-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0 2px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .empty-note svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+  .actions-card { display: flex; flex-direction: column; gap: 8px; }
+
+  .actions-hint {
+    margin: 3px 0 0;
+    text-align: center;
+    font-size: 9.5px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  /* ============================================================
+     TOAST
+     ============================================================ */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 50;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .5);
+    opacity: 0;
+    transform: translate(-50%, 14px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .holidays-card,
+    .actions-card { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 700px) {
+    .scale-head { align-items: flex-start; }
+    .selectors { width: 100%; align-items: stretch; margin-top: 2px; }
+    .seg { justify-content: space-between; }
+    .seg-label { text-align: left; }
+    .seg-track { flex: 1; }
+    .seg-track button { flex: 1; width: auto; }
+  }
+
+  @media (max-width: 680px) {
+    .sidebar { grid-template-columns: 1fr; }
+    .holidays-card,
+    .actions-card { grid-column: auto; }
+  }
+
+  @media (max-width: 600px) {
+    .day { padding: 6px; min-height: 54px; border-radius: 10px; }
+    .day .status { font-size: 8.5px; }
+    .day.holiday::after,
+    .day.facultativo::after { top: 5px; right: 5px; width: 5px; height: 5px; }
+    .month-nav { gap: 7px; }
+    .cal-toolbar { gap: 8px; }
+  }
+
+  @media (max-width: 440px) {
+    .day { min-height: 44px; padding: 5px; }
+    .day .status { display: none; }
+    .day .num { font-size: 11px; }
+    .month-title { font-size: 23px; }
+    .month-sub { font-size: 10px; }
+    .nav-btn { width: 34px; height: 34px; }
+    .scale-code { font-size: 31px; }
+    .legend { gap: 6px 10px; }
+    .legend-item { font-size: 9.5px; }
+    .stat-grid { gap: 6px; }
+    .stat { padding: 10px 6px; }
+  }
+
+  /* ============================================================
+     PRINT
+     ============================================================ */
+  @media print {
+    @page { margin: 12mm; }
+
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+
+    .topbar-actions,
+    .selectors,
+    .cal-toolbar .toolbar-actions,
+    .actions-card,
+    .swipe-hint,
+    footer { display: none !important; }
+
+    .layout { display: block !important; }
+    .main-col { display: block !important; }
+    .sidebar { display: block !important; }
+
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #ddd !important;
+      break-inside: avoid;
+      margin-bottom: 12px;
+      animation: none !important;
+    }
+
+    .day,
+    .stat,
+    .today-status {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <h1 class="sr-only">Calendário de Escalas</h1>
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema"></button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div class="main-col">
+      <section class="card scale-card" aria-labelledby="scaleTitle">
+        <div class="scale-head">
+          <div>
+            <p class="eyebrow">Escala selecionada</p>
+            <div class="scale-title-row">
+              <h2 class="scale-code" id="scaleTitle"><span id="codeShort">A1</span></h2>
+              <span class="code-pill" id="codeNum">150/2656</span>
+              <span class="shift-chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+                <span id="shiftChipText">02:00 – 11:48</span>
+              </span>
+            </div>
+            <p class="scale-meta" id="scaleMeta">Turno A · 8h48 por dia</p>
+          </div>
+
+          <div class="selectors">
+            <div class="seg">
+              <span class="seg-label" id="turnoLabel">Turno</span>
+              <div class="seg-track" role="group" aria-labelledby="turnoLabel">
+                <button type="button" data-turno="A" aria-pressed="true">A</button>
+                <button type="button" data-turno="B" aria-pressed="false">B</button>
+                <button type="button" data-turno="C" aria-pressed="false">C</button>
+                <button type="button" data-turno="D" aria-pressed="false">D</button>
+              </div>
+            </div>
+            <div class="seg">
+              <span class="seg-label" id="slotLabel">Escala</span>
+              <div class="seg-track" role="group" aria-labelledby="slotLabel">
+                <button type="button" data-slot="1" aria-pressed="true">1</button>
+                <button type="button" data-slot="2" aria-pressed="false">2</button>
+                <button type="button" data-slot="3" aria-pressed="false">3</button>
+                <button type="button" data-slot="4" aria-pressed="false">4</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card calendar-card" id="calendarCard" role="region" aria-label="Calendário de escalas" tabindex="0">
+        <div class="cal-toolbar">
+          <div class="month-nav">
+            <button class="nav-btn" id="prevBtn" type="button" aria-label="Mês anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+            </button>
+            <div aria-live="polite">
+              <h2 class="month-title"><span id="monthName">Dezembro</span> <span class="month-year" id="monthYear">2026</span></h2>
+              <p class="month-sub" id="monthSub">Carregando…</p>
+            </div>
+            <button class="nav-btn" id="nextBtn" type="button" aria-label="Próximo mês">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+            </button>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn ghost small" id="todayBtn" type="button">Hoje</button>
+          </div>
+        </div>
+
+        <div class="legend" aria-label="Legenda">
+          <span class="legend-item"><span class="swatch sw-work"></span>Trabalho</span>
+          <span class="legend-item"><span class="swatch sw-folga"></span>Folga</span>
+          <span class="legend-item"><span class="swatch sw-holiday"></span>Feriado</span>
+          <span class="legend-item"><span class="swatch sw-facultativo"></span>Facultativo</span>
+          <span class="legend-item"><span class="swatch sw-today"></span>Hoje</span>
+        </div>
+
+        <div class="dow-row" aria-hidden="true">
+          <span class="dow">Dom</span>
+          <span class="dow">Seg</span>
+          <span class="dow">Ter</span>
+          <span class="dow">Qua</span>
+          <span class="dow">Qui</span>
+          <span class="dow">Sex</span>
+          <span class="dow">Sáb</span>
+        </div>
+
+        <div class="days" id="calGrid" role="list" aria-label="Dias do mês"></div>
+
+        <p class="swipe-hint">Deslize para o lado para trocar de mês</p>
+      </section>
+    </div>
+
+    <aside class="sidebar">
+      <section class="card summary-card" aria-labelledby="summaryTitle">
+        <div class="card-head">
+          <h3 id="summaryTitle">Resumo do mês</h3>
+          <span class="pill" id="monthPill">Dez 2026</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-val work" id="statWork">0</span>
+            <span class="stat-lbl">Trabalho</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val" id="statFolga">0</span>
+            <span class="stat-lbl">Folgas</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val hours" id="statHours">0h</span>
+            <span class="stat-lbl">Horas</span>
+          </div>
+        </div>
+        <div class="ratio">
+          <div class="ratio-bar"><span class="ratio-fill" id="ratioFill"></span></div>
+          <div class="ratio-label">
+            <span id="ratioText">—</span>
+            <span id="ratioDays">—</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card next-card" aria-labelledby="nextTitle">
+        <div class="card-head">
+          <h3 id="nextTitle">Próximos dias</h3>
+        </div>
+        <div class="today-status" id="todayStatus">
+          <span class="status-icon" id="todayIcon"></span>
+          <div>
+            <p class="today-kicker" id="todayKicker">Hoje</p>
+            <p class="today-title" id="todayTitle">—</p>
+          </div>
+        </div>
+        <div class="next-list" id="nextList"></div>
+      </section>
+
+      <section class="card holidays-card" aria-labelledby="holidaysTitle">
+        <div class="card-head">
+          <h3 id="holidaysTitle">Feriados do mês</h3>
+          <span class="pill" id="holidayCount">0</span>
+        </div>
+        <div id="holidayList"></div>
+      </section>
+
+      <section class="card actions-card" aria-labelledby="actionsTitle">
+        <div class="card-head">
+          <h3 id="actionsTitle">Salvar e compartilhar</h3>
+        </div>
+        <button class="btn ghost block" id="shareBtn" type="button" aria-label="Compartilhar escala">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"></path>
+          </svg>
+          Compartilhar
+        </button>
+        <button class="btn primary block" id="downloadImgBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M4 21h16"></path></svg>
+          Baixar imagem do mês
+        </button>
+        <button class="btn ghost block" id="icsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"></rect><path d="M16 2.5v4M8 2.5v4M3 10h18M12 13.5v4M10 15.5h4"></path></svg>
+          Baixar agenda (.ics)
+        </button>
+        <p class="actions-hint">A imagem e a agenda usam o mês e a escala selecionados.</p>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONFIGURAÇÃO
+     ============================================================ */
+
+  // Ciclo de 28 dias (1 = trabalha, 0 = folga). O epoch é a
+  // referência matemática; os offsets de cada escala são calibrados
+  // contra ele.
+  const CYCLE = [1,1,1,1,1,0, 1,1,1,1,1,0, 1,1,1,1,0,0, 1,1,1,0,0, 1,1,1,0,0];
+  const CYCLE_LEN = CYCLE.length;
+  const CYCLE_EPOCH = new Date(2026, 0, 1);
+
+  const DOW = ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+  const DOW_LONG = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const MONTHS_SHORT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+  const STORAGE_KEY = 'calendario_escalas_pref';
+  const THEME_KEY = 'escalas_tema';
+  const DAILY_HOURS = 8.8;
+
+  const SHIFT = {
+    A: { start: '02:00', end: '11:48' },
+    B: { start: '03:00', end: '12:48' },
+    C: { start: '07:00', end: '16:48' },
+    D: { start: '10:00', end: '19:48' }
+  };
+
+  const SCHEDULES = [
+    { short:'A1', turma:'A', slot:1, number:'150/2656', offset:9,  validFrom:'2026-08-09' },
+    { short:'A2', turma:'A', slot:2, number:'150/2657', offset:2,  validFrom:'2026-08-09' },
+    { short:'A3', turma:'A', slot:3, number:'150/2658', offset:23, validFrom:'2026-08-09' },
+    { short:'A4', turma:'A', slot:4, number:'150/2659', offset:16, validFrom:'2026-08-09' },
+    { short:'B1', turma:'B', slot:1, number:'150/2660', offset:9,  validFrom:'2026-08-09' },
+    { short:'B2', turma:'B', slot:2, number:'150/2661', offset:2,  validFrom:'2026-08-09' },
+    { short:'B3', turma:'B', slot:3, number:'150/2662', offset:23, validFrom:'2026-08-09' },
+    { short:'B4', turma:'B', slot:4, number:'150/2663', offset:16, validFrom:'2026-08-09' },
+    { short:'C1', turma:'C', slot:1, number:'150/2664', offset:9,  validFrom:'2026-08-09' },
+    { short:'C2', turma:'C', slot:2, number:'150/2665', offset:2,  validFrom:'2026-08-09' },
+    { short:'C3', turma:'C', slot:3, number:'150/2666', offset:23, validFrom:'2026-08-09' },
+    { short:'C4', turma:'C', slot:4, number:'150/2667', offset:16, validFrom:'2026-08-09' },
+    { short:'D1', turma:'D', slot:1, number:'150/2412', offset:23, validFrom:'2026-08-09' },
+    { short:'D2', turma:'D', slot:2, number:'150/2413', offset:16, validFrom:'2026-08-09' },
+    { short:'D3', turma:'D', slot:3, number:'150/2414', offset:9,  validFrom:'2026-08-09' },
+    { short:'D4', turma:'D', slot:4, number:'150/2415', offset:2,  validFrom:'2026-08-09' }
+  ];
+
+  SCHEDULES.forEach(function (s) {
+    s.startsOn = new Date(s.validFrom + 'T00:00:00');
+  });
+
+  const byShort = new Map(SCHEDULES.map(function (s) { return [s.short, s]; }));
+
+  const MIN_MONTH = (function () {
+    const earliest = new Date(Math.min.apply(null, SCHEDULES.map(function (s) { return s.startsOn.getTime(); })));
+    return new Date(earliest.getFullYear(), earliest.getMonth(), 1);
+  })();
+  const MAX_MONTH = new Date(2035, 11, 1);
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  function toKey(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function startOfDay(d) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  function addDays(d, n) {
+    const r = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    r.setDate(r.getDate() + n);
+    return r;
+  }
+
+  function isSameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  }
+
+  function formatDate(d) {
+    return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear();
+  }
+
+  function formatLong(d) {
+    return DOW_LONG[d.getDay()] + ', ' + d.getDate() + ' de ' + MONTHS[d.getMonth()].toLowerCase();
+  }
+
+  function formatShort(d) {
+    return DOW[d.getDay()].toLowerCase() + ', ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()].toLowerCase();
+  }
+
+  function fmtHours(hours) {
+    const totalMin = Math.round(hours * 60);
+    const hh = Math.floor(totalMin / 60);
+    const mm = totalMin % 60;
+    return mm ? hh + 'h' + pad2(mm) : hh + 'h';
+  }
+
+  function shiftLabel(turma) {
+    return SHIFT[turma].start + ' – ' + SHIFT[turma].end;
+  }
+
+  function clampMonth(d) {
+    if (d < MIN_MONTH) return new Date(MIN_MONTH);
+    if (d > MAX_MONTH) return new Date(MAX_MONTH);
+    return d;
+  }
+
+  function relativeDays(d) {
+    const diff = Math.round((startOfDay(d) - today) / 86400000);
+    if (diff === 0) return 'hoje';
+    if (diff === 1) return 'amanhã';
+    return 'em ' + diff + ' dias';
+  }
+
+  /* ============================================================
+     FERIADOS
+     ============================================================ */
+
+  function computeEaster(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  const holidayCache = new Map();
+
+  function getHolidaysForYear(year) {
+    if (holidayCache.has(year)) return holidayCache.get(year);
+
+    const easter = computeEaster(year);
+    const map = {};
+    const set = function (d, name, type) { map[toKey(d)] = { name: name, type: type }; };
+
+    // Nacionais fixos
+    set(new Date(year, 0, 1),   'Confraternização Universal', 'Nacional');
+    set(new Date(year, 3, 21),  'Tiradentes', 'Nacional');
+    set(new Date(year, 4, 1),   'Dia do Trabalho', 'Nacional');
+    set(new Date(year, 8, 7),   'Independência do Brasil', 'Nacional');
+    set(new Date(year, 9, 12),  'Nossa Senhora Aparecida', 'Nacional');
+    set(new Date(year, 10, 2),  'Finados', 'Nacional');
+    set(new Date(year, 10, 15), 'Proclamação da República', 'Nacional');
+    set(new Date(year, 10, 20), 'Dia da Consciência Negra', 'Nacional');
+    set(new Date(year, 11, 25), 'Natal', 'Nacional');
+
+    // Estadual SP
+    set(new Date(year, 6, 9), 'Revolução Constitucionalista de 1932', 'Estadual');
+
+    // Municipais (Caraguatatuba/SP)
+    const anos = year - 1857;
+    set(new Date(year, 3, 20), 'Aniversário de Caraguatatuba (' + anos + ' ' + (anos === 1 ? 'ano' : 'anos') + ')', 'Municipal');
+    set(new Date(year, 5, 13), 'Santo Antônio de Pádua (padroeiro)', 'Municipal');
+
+    // Móveis
+    set(addDays(easter, -48), 'Carnaval (segunda-feira)', 'Facultativo');
+    set(addDays(easter, -47), 'Carnaval (terça-feira)', 'Facultativo');
+    set(addDays(easter, -46), 'Quarta-feira de Cinzas (facultativo até 14h)', 'Facultativo');
+    set(addDays(easter, -2),  'Sexta-feira Santa', 'Nacional');
+    set(addDays(easter, 60),  'Corpus Christi', 'Facultativo');
+
+    holidayCache.set(year, map);
+    return map;
+  }
+
+  function getHolidayInfo(dateKey) {
+    const year = parseInt(dateKey.slice(0, 4), 10);
+    return getHolidaysForYear(year)[dateKey] || null;
+  }
+
+  /* ============================================================
+     CÁLCULO DA ESCALA
+     ============================================================ */
+
+  function isWork(date, offset) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const days = Math.round((d - CYCLE_EPOCH) / 86400000);
+    let idx = (days + offset) % CYCLE_LEN;
+    if (idx < 0) idx += CYCLE_LEN;
+    return CYCLE[idx] === 1;
+  }
+
+  function isActive(date, sched) {
+    return date >= sched.startsOn;
+  }
+
+  /* ============================================================
+     ESTADO INICIAL
+     ============================================================ */
+
+  const params = new URLSearchParams(window.location.search);
+  let storedPref = {};
+  try { storedPref = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { storedPref = {}; }
+
+  let selected = SCHEDULES[0];
+  const wantedShort = params.get('escala') || storedPref.escala;
+  if (wantedShort) {
+    const found = byShort.get(String(wantedShort).toUpperCase());
+    if (found) selected = found;
+  }
+
+  let today = startOfDay(new Date());
+  let current = new Date(today.getFullYear(), today.getMonth(), 1);
+
+  const wantedMonth = params.get('mes') || storedPref.mes;
+  if (wantedMonth && /^\d{4}-\d{2}$/.test(wantedMonth)) {
+    const parts = wantedMonth.split('-').map(Number);
+    current = new Date(parts[0], parts[1] - 1, 1);
+  }
+  current = clampMonth(current);
+
+  let monthStats = { work: 0, folga: 0, holidays: [] };
+
+  /* ============================================================
+     ÍCONES
+     ============================================================ */
+
+  const ICONS = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg>',
+    briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"></path><rect x="2.5" y="7" width="19" height="13" rx="2.5"></rect><path d="M2.5 12h19"></path></svg>',
+    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"></path><path d="M16 9h2a2 2 0 0 1 0 4h-2"></path><path d="M6 2v2M10 2v2M14 2v2"></path></svg>',
+    flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V3"></path><path d="M4 4h12l-2 4 2 4H4"></path></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="3"></rect><path d="M16 2.5v4M8 2.5v4M3 10h18"></path></svg>'
+  };
+
+  const $ = function (id) { return document.getElementById(id); };
+
+  /* ============================================================
+     PERSISTÊNCIA / URL
+     ============================================================ */
+
+  function persist() {
+    const mes = current.getFullYear() + '-' + pad2(current.getMonth() + 1);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ escala: selected.short, mes: mes }));
+    } catch (e) { /* armazenamento indisponível */ }
+
+    try {
+      const p = new URLSearchParams(window.location.search);
+      p.set('escala', selected.short);
+      p.set('mes', mes);
+      window.history.replaceState({}, '', window.location.pathname + '?' + p.toString());
+    } catch (e) { /* ambiente restrito */ }
+  }
+
+  function syncSegments() {
+    document.querySelectorAll('[data-turno]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.turno === selected.turma));
+    });
+    document.querySelectorAll('[data-slot]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(Number(btn.dataset.slot) === selected.slot));
+    });
+  }
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+
+  function renderScale() {
+    $('codeShort').textContent = selected.short;
+    $('codeNum').textContent = selected.number;
+    $('shiftChipText').textContent = shiftLabel(selected.turma);
+
+    const starts = selected.startsOn > today
+      ? 'a partir de ' + formatDate(selected.startsOn)
+      : 'vigente desde ' + formatDate(selected.startsOn);
+    $('scaleMeta').textContent = 'Turno ' + selected.turma + ' · ' + fmtHours(DAILY_HOURS) + ' por dia · ' + starts;
+  }
+
+  function renderCalendar() {
+    const y = current.getFullYear();
+    const m = current.getMonth();
+    const firstDay = new Date(y, m, 1).getDay();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+
+    const grid = $('calGrid');
+    grid.innerHTML = '';
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < firstDay; i++) {
+      const blank = document.createElement('div');
+      blank.className = 'day empty';
+      blank.setAttribute('role', 'presentation');
+      blank.setAttribute('aria-hidden', 'true');
+      frag.appendChild(blank);
+    }
+
+    let workCount = 0;
+    let folgaCount = 0;
+    const holidays = [];
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(y, m, d);
+      const active = isActive(date, selected);
+      const workDay = active && isWork(date, selected.offset);
+      if (active) { if (workDay) workCount++; else folgaCount++; }
+
+      const holiday = active ? getHolidayInfo(toKey(date)) : null;
+      if (holiday) holidays.push({ date: date, day: d, name: holiday.name, type: holiday.type });
+
+      const cell = document.createElement('div');
+      const isToday = isSameDay(date, today);
+      cell.className = 'day ' + (!active ? 'inactive' : (workDay ? 'work' : 'folga'))
+        + (holiday ? (holiday.type === 'Facultativo' ? ' facultativo' : ' holiday') : '')
+        + (isToday ? ' today' : '');
+      cell.setAttribute('role', 'listitem');
+
+      const statusText = !active ? 'Sem escala' : (workDay ? 'Trabalha' : 'Folga');
+      let aria = d + ' de ' + MONTHS[m] + ' de ' + y + ': ' + statusText;
+      if (holiday) aria += ', feriado ' + holiday.name;
+      if (isToday) aria += ', hoje';
+      cell.setAttribute('aria-label', aria);
+      if (holiday) cell.title = holiday.name + ' (' + holiday.type + ')';
+      else cell.title = statusText;
+
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = d;
+
+      const status = document.createElement('span');
+      status.className = 'status';
+      status.textContent = statusText;
+
+      cell.appendChild(num);
+      cell.appendChild(status);
+      frag.appendChild(cell);
+    }
+
+    grid.appendChild(frag);
+    monthStats = { work: workCount, folga: folgaCount, holidays: holidays };
+
+    $('monthName').textContent = MONTHS[m];
+    $('monthYear').textContent = y;
+    $('monthSub').textContent = workCount + (workCount === 1 ? ' dia de trabalho' : ' dias de trabalho')
+      + ' · ' + folgaCount + (folgaCount === 1 ? ' folga' : ' folgas');
+
+    $('prevBtn').disabled = current.getTime() <= MIN_MONTH.getTime();
+    $('nextBtn').disabled = current.getTime() >= MAX_MONTH.getTime();
+  }
+
+  function renderSummary() {
+    $('statWork').textContent = monthStats.work;
+    $('statFolga').textContent = monthStats.folga;
+    $('statHours').textContent = fmtHours(monthStats.work * DAILY_HOURS);
+    $('monthPill').textContent = MONTHS_SHORT[current.getMonth()] + ' ' + current.getFullYear();
+
+    const total = monthStats.work + monthStats.folga;
+    const pct = total ? Math.round((monthStats.work / total) * 100) : 0;
+    $('ratioFill').style.width = pct + '%';
+    $('ratioText').textContent = total ? pct + '% do mês em atividade' : 'Sem dados no mês';
+    $('ratioDays').textContent = total ? monthStats.work + ' de ' + total + ' dias' : '—';
+  }
+
+  function findNextWork(wantWork) {
+    for (let i = 0; i < 400; i++) {
+      const d = addDays(today, i);
+      if (isActive(d, selected) && isWork(d, selected.offset) === wantWork) return d;
+    }
+    return null;
+  }
+
+  function findNextHoliday() {
+    for (let i = 0; i < 400; i++) {
+      const d = addDays(today, i);
+      const h = getHolidayInfo(toKey(d));
+      if (h) return { date: d, name: h.name, type: h.type };
+    }
+    return null;
+  }
+
+  function nextRow(kind, icon, label, value, extra, title) {
+    return '<div class="next-item">'
+      + '<span class="next-icon ' + kind + '">' + icon + '</span>'
+      + '<div class="next-body">'
+      + '<p class="next-lbl">' + label + '</p>'
+      + '<p class="next-val" title="' + (title || value) + '">' + value + '</p>'
+      + '</div>'
+      + '<span class="next-extra">' + extra + '</span>'
+      + '</div>';
+  }
+
+  function renderNext() {
+    const activeToday = isActive(today, selected);
+    const worksToday = activeToday && isWork(today, selected.offset);
+
+    const statusEl = $('todayStatus');
+    statusEl.className = 'today-status' + (!activeToday ? ' is-inactive' : (worksToday ? '' : ' is-folga'));
+    $('todayIcon').innerHTML = !activeToday ? ICONS.calendar : (worksToday ? ICONS.briefcase : ICONS.coffee);
+    $('todayKicker').textContent = 'Hoje · ' + formatLong(today);
+    $('todayTitle').textContent = !activeToday
+      ? 'Escala começa em ' + formatDate(selected.startsOn)
+      : (worksToday ? 'Você trabalha' : 'Dia de folga');
+
+    const nextWork = findNextWork(true);
+    const nextFolga = findNextWork(false);
+    const nextHoliday = findNextHoliday();
+
+    let html = '';
+    html += nextRow('work', ICONS.briefcase, 'Próximo trabalho',
+      nextWork ? formatShort(nextWork) : '—',
+      nextWork ? relativeDays(nextWork) : '');
+    html += nextRow('folga', ICONS.coffee, 'Próxima folga',
+      nextFolga ? formatShort(nextFolga) : '—',
+      nextFolga ? relativeDays(nextFolga) : '');
+    if (nextHoliday) {
+      html += nextRow('holiday', ICONS.flag, 'Próximo feriado',
+        nextHoliday.name,
+        formatShort(nextHoliday.date),
+        nextHoliday.name + ' · ' + formatShort(nextHoliday.date));
+    }
+    $('nextList').innerHTML = html;
+  }
+
+  function renderHolidays() {
+    const list = $('holidayList');
+    const count = $('holidayCount');
+    const items = monthStats.holidays;
+
+    count.textContent = items.length
+      ? items.length + (items.length === 1 ? ' data' : ' datas')
+      : 'nenhum';
+
+    if (!items.length) {
+      list.innerHTML = '<div class="empty-note">' + ICONS.calendar + ' Nenhum feriado neste mês.</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(function (h) {
+      const isFac = h.type === 'Facultativo';
+      return '<div class="holiday-row' + (isFac ? ' is-facultativo' : '') + '">'
+        + '<div class="holiday-date">'
+        + '<span class="hd">' + pad2(h.date.getDate()) + '</span>'
+        + '<span class="hw">' + DOW[h.date.getDay()] + '</span>'
+        + '</div>'
+        + '<div class="holiday-body">'
+        + '<p class="holiday-name">' + h.name + '</p>'
+        + '<div class="holiday-meta"><span class="badge ' + h.type + '">' + h.type + '</span></div>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  function renderAll() {
+    syncSegments();
+    renderScale();
+    renderCalendar();
+    renderSummary();
+    renderNext();
+    renderHolidays();
+  }
+
+  /* ============================================================
+     NAVEGAÇÃO
+     ============================================================ */
+
+  function goMonth(delta) {
+    const target = new Date(current.getFullYear(), current.getMonth() + delta, 1);
+    if (target < MIN_MONTH || target > MAX_MONTH) return;
+    current = target;
+    persist();
+    renderAll();
+  }
+
+  function goToday() {
+    current = clampMonth(new Date(today.getFullYear(), today.getMonth(), 1));
+    persist();
+    renderAll();
+  }
+
+  /* ============================================================
+     TEMA
+     ============================================================ */
+
+  function paintTheme() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const btn = $('themeToggle');
+    btn.innerHTML = dark ? ICONS.sun : ICONS.moon;
+    btn.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro');
+    btn.title = dark ? 'Tema claro' : 'Tema escuro';
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b1214' : '#f3f1eb');
+  }
+
+  $('themeToggle').addEventListener('click', function () {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignora */ }
+    paintTheme();
+  });
+
+  /* ============================================================
+     AÇÕES
+     ============================================================ */
+
+  let toastTimer = null;
+
+  function toast(message) {
+    const el = $('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  async function shareCurrent() {
+    persist();
+    const url = window.location.href;
+    const data = {
+      title: 'Calendário de Escalas',
+      text: 'Escala ' + selected.short + ' · ' + MONTHS[current.getMonth()] + ' ' + current.getFullYear(),
+      url: url
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      toast('Link copiado para a área de transferência');
+    } catch (e) {
+      window.prompt('Copie o link abaixo:', url);
+    }
+  }
+
+  function downloadBlob(blob, filename) {
+    const link = document.createElement('a');
+    const href = URL.createObjectURL(blob);
+    link.href = href;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
+  }
+
+  function svgEscape(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function svgNumber(value) {
+    return Math.round(value * 100) / 100;
+  }
+
+  function svgRect(x, y, w, h, radius, fill, stroke, strokeWidth, dash) {
+    let attrs = 'x="' + svgNumber(x) + '" y="' + svgNumber(y)
+      + '" width="' + svgNumber(w) + '" height="' + svgNumber(h)
+      + '" rx="' + svgNumber(radius) + '" fill="' + (fill || 'none') + '"';
+    if (stroke) {
+      attrs += ' stroke="' + stroke + '" stroke-width="' + (strokeWidth || 1) + '"';
+      if (dash) attrs += ' stroke-dasharray="' + dash + '"';
+    }
+    return '<rect ' + attrs + '/>';
+  }
+
+  function svgText(x, y, size, weight, fill, content, anchor, family, letterSpacing) {
+    let attrs = 'x="' + svgNumber(x) + '" y="' + svgNumber(y)
+      + '" font-size="' + size + '" font-weight="' + weight + '" fill="' + fill + '"';
+    if (anchor) attrs += ' text-anchor="' + anchor + '"';
+    if (family) attrs += ' font-family="' + family + '"';
+    if (letterSpacing) attrs += ' letter-spacing="' + letterSpacing + '"';
+    return '<text ' + attrs + '>' + svgEscape(content) + '</text>';
+  }
+
+  async function downloadMonthImage() {
+    try {
+      const y = current.getFullYear();
+      const m = current.getMonth();
+      const firstDay = new Date(y, m, 1).getDay();
+      const totalDays = new Date(y, m + 1, 0).getDate();
+      const rows = Math.ceil((firstDay + totalDays) / 7);
+
+      const W = 800;
+      const pad = 48;
+      const gap = 4;
+      const headerH = 138;
+      const dowH = 28;
+      const cellH = 74;
+      const footerH = 54;
+      const cellW = (W - pad * 2) / 7;
+      const gridY = headerH + dowH;
+      const H = gridY + rows * cellH + footerH;
+
+      const C = {
+        page: '#f3f1eb', surface: '#fffdf9', ink: '#16272c', muted: '#6c7d82',
+        line: '#e5dfd3', brand: '#0f766e', work: '#0f766e', workInk: '#f1fffc',
+        folga: '#f2ecdd', folgaInk: '#5e5644', inactive: '#f7f3ea',
+        holiday: '#b54732', fac: '#b07a34'
+      };
+
+      const UI = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
+      const DISPLAY = "Georgia, 'Times New Roman', serif";
+      const parts = [];
+
+      parts.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + C.page + '"/>');
+      parts.push(svgRect(14, 14, W - 28, H - 28, 24, C.surface));
+      parts.push(svgRect(pad, 42, 4, 36, 2, C.brand));
+
+      parts.push(svgText(pad + 14, 54, 10, 800, C.muted, 'CALENDÁRIO DE ESCALAS', null, UI, '1.2'));
+      parts.push('<text x="' + (pad + 14) + '" y="84" font-family="' + UI + '">'
+        + '<tspan font-size="30" font-weight="800" fill="' + C.ink + '">' + svgEscape(selected.short) + '</tspan>'
+        + '<tspan font-size="15" font-weight="700" fill="' + C.muted + '">  ·  ' + svgEscape(selected.number) + '</tspan>'
+        + '</text>');
+      parts.push(svgText(pad + 14, 106, 12, 600, C.muted,
+        'Turno ' + selected.turma + ' · ' + shiftLabel(selected.turma) + ' · ' + fmtHours(DAILY_HOURS) + '/dia',
+        null, UI));
+
+      parts.push(svgText(W - pad, 66, 30, 600, C.ink, MONTHS[m] + ' ' + y, 'end', DISPLAY));
+      parts.push(svgText(W - pad, 90, 11, 600, C.muted,
+        monthStats.work + ' dias de trabalho · ' + monthStats.folga + ' folgas', 'end', UI));
+
+      parts.push('<line x1="' + pad + '" y1="124" x2="' + (W - pad) + '" y2="124" stroke="' + C.line + '" stroke-width="1"/>');
+
+      DOW.forEach(function (d, i) {
+        parts.push(svgText(pad + cellW * i + cellW / 2, headerH + 18, 10, 800, C.muted, d, 'middle', UI, '1.1'));
+      });
+
+      let col = firstDay;
+      let row = 0;
+
+      for (let d = 1; d <= totalDays; d++) {
+        const date = new Date(y, m, d);
+        const active = isActive(date, selected);
+        const workDay = active && isWork(date, selected.offset);
+        const holiday = active ? getHolidayInfo(toKey(date)) : null;
+        const isToday = isSameDay(date, today);
+
+        const x = pad + col * cellW + gap / 2;
+        const cy = gridY + row * cellH + gap / 2;
+        const w = cellW - gap;
+        const h = cellH - gap;
+
+        if (!active) {
+          parts.push(svgRect(x, cy, w, h, 10, C.inactive, C.line, 1));
+        } else if (workDay) {
+          parts.push(svgRect(x, cy, w, h, 10, C.work));
+        } else {
+          parts.push(svgRect(x, cy, w, h, 10, C.folga, C.line, 1));
+        }
+
+        if (holiday) {
+          const dash = holiday.type === 'Facultativo' ? '4 3' : null;
+          const ringColor = holiday.type === 'Facultativo' ? C.fac : C.holiday;
+          parts.push(svgRect(x + 3, cy + 3, w - 6, h - 6, 8, 'none', ringColor, 2, dash));
+
+          if (holiday.type === 'Facultativo') {
+            parts.push('<circle cx="' + svgNumber(x + w - 12) + '" cy="' + svgNumber(cy + 12)
+              + '" r="3.5" fill="' + C.surface + '" stroke="' + C.fac + '" stroke-width="1.5"/>');
+          } else {
+            parts.push('<circle cx="' + svgNumber(x + w - 12) + '" cy="' + svgNumber(cy + 12)
+              + '" r="3.5" fill="' + C.holiday + '"/>');
+          }
+        }
+
+        if (isToday) {
+          parts.push(svgRect(x - 1, cy - 1, w + 2, h + 2, 11, 'none', C.ink, 2));
+        }
+
+        const ink = !active ? C.muted : (workDay ? C.workInk : C.folgaInk);
+        parts.push(svgText(x + 9, cy + 21, 13, 800, ink, String(d), null, UI));
+        parts.push(svgText(x + w / 2, cy + h - 12, 9.5, 700, ink,
+          !active ? 'Sem escala' : (workDay ? 'Trabalha' : 'Folga'), 'middle', UI));
+
+        col++;
+        if (col === 7) { col = 0; row++; }
+      }
+
+      const fy = gridY + rows * cellH + 20;
+      parts.push('<line x1="' + pad + '" y1="' + fy + '" x2="' + (W - pad) + '" y2="' + fy + '" stroke="' + C.line + '" stroke-width="1"/>');
+
+      const measureCanvas = document.createElement('canvas');
+      const measureCtx = measureCanvas.getContext('2d');
+      const legendItems = [
+        ['Trabalho', C.work],
+        ['Folga', C.folga],
+        ['Feriado', C.holiday],
+        ['Facultativo', C.fac]
+      ];
+
+      let lx = pad;
+      legendItems.forEach(function (item) {
+        const label = item[0];
+
+        if (label === 'Feriado') {
+          parts.push(svgRect(lx, fy + 14, 10, 10, 3, C.folga, C.holiday, 2));
+        } else if (label === 'Facultativo') {
+          parts.push(svgRect(lx, fy + 14, 10, 10, 3, C.folga, C.fac, 2, '3 2'));
+        } else {
+          parts.push(svgRect(lx, fy + 14, 10, 10, 3, item[1]));
+        }
+
+        parts.push(svgText(lx + 16, fy + 23, 10, 600, C.muted, label, null, UI));
+
+        measureCtx.font = '600 10px ' + UI;
+        lx += 16 + measureCtx.measureText(label).width + 18;
+      });
+
+      parts.push(svgText(W - pad, fy + 23, 11, 700, C.ink,
+        monthStats.work + ' trabalho · ' + monthStats.folga + ' folgas · ' + fmtHours(monthStats.work * DAILY_HOURS),
+        'end', UI));
+
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + (W * 2) + '" height="' + (H * 2)
+        + '" viewBox="0 0 ' + W + ' ' + H + '">' + parts.join('') + '</svg>';
+
+      const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.decoding = 'sync';
+
+      await new Promise(function (resolve, reject) {
+        img.onload = function () { resolve(); };
+        img.onerror = function () { reject(new Error('Falha ao renderizar a imagem')); };
+        img.src = svgUrl;
+      });
+
+      const canvas = document.createElement('canvas');
+      canvas.width = W * 2;
+      canvas.height = H * 2;
+      const ctx = canvas.getContext('2d');
+
+      // Em alguns navegadores a imagem SVG só fica pronta para o canvas
+      // alguns instantes depois do onload. Tenta até rasterizar de fato.
+      let painted = false;
+      for (let attempt = 0; attempt < 20; attempt++) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, W * 2, H * 2);
+        const probe = ctx.getImageData(5, 5, 1, 1).data;
+        if (probe[3] !== 0) { painted = true; break; }
+        await new Promise(function (resolve) { setTimeout(resolve, 100); });
+      }
+
+      if (!painted) throw new Error('Falha ao rasterizar a imagem');
+
+      const blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/png'); });
+      URL.revokeObjectURL(svgUrl);
+      if (!blob) throw new Error('Canvas vazio');
+
+      downloadBlob(blob, 'escala-' + selected.short + '-' + y + '-' + pad2(m + 1) + '.png');
+      toast('Imagem do mês baixada');
+    } catch (e) {
+      toast('Não foi possível gerar a imagem');
+    }
+  }
+
+  function downloadICS() {
+    const y = current.getFullYear();
+    const m = current.getMonth();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+
+    function icsDate(d) {
+      return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+    }
+
+    const lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Escalas//Calendario de trabalho//PT-BR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Escala ' + selected.short
+    ];
+
+    let count = 0;
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(y, m, d);
+      if (!isActive(date, selected) || !isWork(date, selected.offset)) continue;
+      const start = icsDate(date);
+      const end = icsDate(addDays(date, 1));
+      lines.push(
+        'BEGIN:VEVENT',
+        'UID:' + selected.short + '-' + start + '@escalas',
+        'DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + start,
+        'DTEND;VALUE=DATE:' + end,
+        'SUMMARY:Trabalho · ' + selected.short,
+        'DESCRIPTION:Turno ' + selected.turma + ' · ' + shiftLabel(selected.turma),
+        'TRANSP:OPAQUE',
+        'END:VEVENT'
+      );
+      count++;
+    }
+
+    lines.push('END:VCALENDAR');
+
+    const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    downloadBlob(blob, 'escala-' + selected.short + '-' + y + '-' + pad2(m + 1) + '.ics');
+    toast(count + (count === 1 ? ' dia adicionado' : ' dias adicionados') + ' à agenda');
+  }
+
+  /* ============================================================
+     EVENTOS
+     ============================================================ */
+
+  document.querySelectorAll('[data-turno]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const found = SCHEDULES.find(function (s) {
+        return s.turma === btn.dataset.turno && s.slot === selected.slot;
+      });
+      if (!found) return;
+      selected = found;
+      persist();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll('[data-slot]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const slot = Number(btn.dataset.slot);
+      const found = SCHEDULES.find(function (s) {
+        return s.turma === selected.turma && s.slot === slot;
+      });
+      if (!found) return;
+      selected = found;
+      persist();
+      renderAll();
+    });
+  });
+
+  $('prevBtn').addEventListener('click', function () { goMonth(-1); });
+  $('nextBtn').addEventListener('click', function () { goMonth(1); });
+  $('todayBtn').addEventListener('click', goToday);
+  $('shareBtn').addEventListener('click', shareCurrent);
+  $('downloadImgBtn').addEventListener('click', downloadMonthImage);
+  $('icsBtn').addEventListener('click', downloadICS);
+
+  // Teclado: setas trocam de mês quando o calendário está em foco.
+  $('calendarCard').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goMonth(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); goMonth(1); }
+  });
+
+  // Swipe horizontal no calendário (mobile).
+  let touchX = 0;
+  let touchY = 0;
+  let tracking = false;
+
+  const gridEl = $('calGrid');
+  gridEl.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    tracking = true;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+
+  gridEl.addEventListener('touchend', function (e) {
+    if (!tracking) return;
+    tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - touchX;
+    const dy = t.clientY - touchY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) goMonth(1);
+      else goMonth(-1);
+    }
+  }, { passive: true });
+
+  // Atualiza "hoje" se o dia virar com a aba aberta.
+  setInterval(function () {
+    const now = startOfDay(new Date());
+    if (now.getTime() !== today.getTime()) {
+      today = now;
+      renderAll();
+    }
+  }, 60000);
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    const now = startOfDay(new Date());
+    if (now.getTime() !== today.getTime()) {
+      today = now;
+      renderAll();
+    }
+  });
+
+  /* ============================================================
+     INICIALIZAÇÃO
+     ============================================================ */
+
+  paintTheme();
+  persist();
+  renderAll();
+})();
+</script>
+</body>
+</html>
